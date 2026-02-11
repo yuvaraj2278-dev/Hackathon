@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Infection Analysis & Early Screening System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #e7f1ff;
+            --accent-color: #0a58ca;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--dark-color) !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #e7f1ff 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/medical-pattern/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+        
+        .btn-get-started {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+        }
+        
+        .btn-get-started:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+            color: white;
+        }
+        
+        .hero-image {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 50px;
+            max-width: 700px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--light-color);
+        }
+        
+        .problem-solution-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .problem-solution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .problem-solution-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .problem-solution-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* How It Works Section */
+        .process-step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 50px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary-color);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            background-color: var(--secondary-color);
+        }
+        
+        .upload-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .symptom-checkbox {
+            margin-bottom: 15px;
+        }
+        
+        .symptom-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        /* Vital Signs Section */
+        .vital-signs {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .vital-input {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .vital-input label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .vital-input input {
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            padding: 10px 15px;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+        
+        .vital-input input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+        
+        .vital-input .unit {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .vital-input .normal-range {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+        
+        .vital-input.warning input {
+            border-color: var(--warning-color);
+        }
+        
+        .vital-input.danger input {
+            border-color: var(--danger-color);
+        }
+        
+        .btn-analyze {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-analyze:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        /* Features Section */
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-content {
+            margin-bottom: 30px;
+        }
+        
+        .disclaimer {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .process-step {
+                margin-bottom: 30px;
+            }
+        }
+        
+        /* Animation for elements */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-heartbeat me-2"></i>AI HealthScreen
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#upload">Try Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1>Early Detection Saves Lives.</h1>
+                    <p>Our AI-powered system analyzes early symptoms, vital signs, and uploaded skin images to detect possible infections and predict risk levels, providing you with preliminary health insights.</p>
+                    <a href="#upload" class="btn btn-get-started">Get Started</a>
+                </div>
+                <div class="col-lg-6 hero-image">
+                    <img src="https://picsum.photos/seed/healthcare-ai/600/400.jpg" alt="AI Healthcare Analysis" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">About Our System</h2>
+                <p class="section-subtitle mx-auto">Revolutionizing early infection detection through artificial intelligence</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="problem-solution-card fade-in">
+                        <div class="icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>The Problem</h3>
+                        <p>Lack of awareness about preliminary symptoms of pandemic diseases and undiagnosed skin infections due to limited medical access. Many people ignore early warning signs until conditions become severe, leading to worse health outcomes and increased healthcare costs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="problem-solution-card fade-in">
+                        <div class="icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Our Solution</h3>
+                        <p>An AI-based symptom analysis, vital signs monitoring, and skin image detection system for early screening and preventive healthcare. Our technology makes preliminary health assessment accessible to everyone, helping identify potential issues before they become serious.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle mx-auto">Simple 4-step process to get your health analysis</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="process-step fade-in">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h3 class="step-title">Enter Data</h3>
+                        <p>User enters symptoms, vital signs, or uploads a skin image through our secure interface.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="process-step fade-in">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="step-title">AI Analysis</h3>
+                        <p>Our advanced AI algorithms analyze the data using medical knowledge bases.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="process-step fade-in">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="step-title">Risk Prediction</h3>
+                        <p>System predicts infection risk level based on the analysis results.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="process-step fade-in">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="step-title">Guidance</h3>
+                        <p>Provides basic guidance and preventive suggestions for your health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="section upload-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Try Our Analysis</h2>
+                <p class="section-subtitle mx-auto">Upload your skin image, select symptoms, and enter vital signs to get started</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="upload-card fade-in">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h4>Upload Skin Image</h4>
+                            <p>Drag and drop your image here or click to browse</p>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            <button class="btn btn-primary" id="browseBtn">Browse Files</button>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4 class="mb-3">Select Your Symptoms</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="fever" name="symptom" value="fever">
+                                        <label for="fever">Fever</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="cough" name="symptom" value="cough">
+                                        <label for="cough">Cough</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="fatigue" name="symptom" value="fatigue">
+                                        <label for="fatigue">Fatigue</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="headache" name="symptom" value="headache">
+                                        <label for="headache">Headache</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="rash" name="symptom" value="rash">
+                                        <label for="rash">Skin Rash</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="breathing" name="symptom" value="breathing">
+                                        <label for="breathing">Breathing Difficulty</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="aches" name="symptom" value="aches">
+                                        <label for="aches">Body Aches</label>
+                                    </div>
+                                    <div class="symptom-checkbox">
+                                        <input type="checkbox" id="sore" name="symptom" value="sore">
+                                        <label for="sore">Sore Throat</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <label for="otherSymptoms" class="form-label">Other Symptoms:</label>
+                                <textarea class="form-control" id="otherSymptoms" rows="3" placeholder="Describe any other symptoms you're experiencing..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Vital Signs Section -->
+                        <div class="vital-signs">
+                            <h4 class="mb-3">Enter Your Vital Signs</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="temperature">Body Temperature</label>
+                                        <input type="number" id="temperature" step="0.1" min="35" max="42" placeholder="37.0">
+                                        <span class="unit">°C</span>
+                                        <div class="normal-range">Normal: 36.5-37.5°C</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="spo2">SpO2 (Oxygen Saturation)</label>
+                                        <input type="number" id="spo2" min="70" max="100" placeholder="98">
+                                        <span class="unit">%</span>
+                                        <div class="normal-range">Normal: 95-100%</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="bpSystolic">Blood Pressure (Systolic)</label>
+                                        <input type="number" id="bpSystolic" min="70" max="200" placeholder="120">
+                                        <span class="unit">mmHg</span>
+                                        <div class="normal-range">Normal: 90-120 mmHg</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="bpDiastolic">Blood Pressure (Diastolic)</label>
+                                        <input type="number" id="bpDiastolic" min="40" max="130" placeholder="80">
+                                        <span class="unit">mmHg</span>
+                                        <div class="normal-range">Normal: 60-80 mmHg</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="heartRate">Heart Rate</label>
+                                        <input type="number" id="heartRate" min="40" max="200" placeholder="72">
+                                        <span class="unit">bpm</span>
+                                        <div class="normal-range">Normal: 60-100 bpm</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="vital-input">
+                                        <label for="pulseRate">Pulse Rate</label>
+                                        <input type="number" id="pulseRate" min="40" max="200" placeholder="72">
+                                        <span class="unit">bpm</span>
+                                        <div class="normal-range">Normal: 60-100 bpm</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-analyze" id="analyzeBtn">
+                            <i class="fas fa-search me-2"></i>Analyze
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Features</h2>
+                <p class="section-subtitle mx-auto">Advanced capabilities to support your health journey</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="feature-title">Early Risk Prediction</h3>
+                        <p>Identify potential health risks before symptoms become severe, enabling early intervention and better outcomes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3 class="feature-title">Skin Infection Detection</h3>
+                        <p>Advanced image recognition technology to identify various skin conditions and potential infections.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="feature-title">Vital Signs Analysis</h3>
+                        <p>Comprehensive analysis of key health metrics including temperature, SpO2, blood pressure, and heart rate.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="feature-title">AI-Powered Analysis</h3>
+                        <p>State-of-the-art machine learning algorithms trained on vast medical datasets for accurate analysis.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Easy Accessibility</h3>
+                        <p>Access health screening anytime, anywhere through our user-friendly interface on any device.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Preventive Healthcare</h3>
+                        <p>Receive personalized recommendations to maintain health and prevent future complications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h3 class="footer-title">AI HealthScreen Team</h3>
+                    <div class="footer-content">
+                        <p>A dedicated team of healthcare professionals, data scientists, and engineers working together to revolutionize early disease detection.</p>
+                        <p>This project was developed during the Global Health Hackathon 2023.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="footer-content">
+                        <p><i class="fas fa-envelope me-2"></i>contact@aihealthscreen.org</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>123 Health Tech Avenue, Medical District</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <p><strong>Disclaimer:</strong> This system provides preliminary screening and is not a replacement for professional medical advice. Always consult with qualified healthcare providers for diagnosis and treatment.</p>
+            </div>
+            
+            <div class="copyright text-center">
+                <p>&copy; 2023 AI-Powered Infection Analysis & Early Screening System. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // File upload functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        
+        browseBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#e7f1ff';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = 'white';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'white';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                updateUploadArea();
+            }
+        });
+        
+        fileInput.addEventListener('change', updateUploadArea);
+        
+        function updateUploadArea() {
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                    </div>
+                    <h4>File Uploaded Successfully</h4>
+                    <p>${fileName}</p>
+                    <button class="btn btn-outline-primary" id="changeFileBtn">Change File</button>
+                `;
+                
+                document.getElementById('changeFileBtn').addEventListener('click', () => {
+                    fileInput.click();
+                });
+            }
+        }
+        
+        // Vital signs validation
+        document.getElementById('temperature').addEventListener('input', function() {
+            const value = parseFloat(this.value);
+            const parent = this.parentElement;
+            
+            if (value > 38) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value > 39) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        document.getElementById('spo2').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            const parent = this.parentElement;
+            
+            if (value < 95 && value >= 90) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value < 90) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        document.getElementById('bpSystolic').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            const parent = this.parentElement;
+            
+            if (value > 120 && value <= 140) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value > 140) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        document.getElementById('bpDiastolic').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            const parent = this.parentElement;
+            
+            if (value > 80 && value <= 90) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value > 90) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        document.getElementById('heartRate').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            const parent = this.parentElement;
+            
+            if ((value > 100 && value <= 120) || (value < 60 && value >= 50)) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value > 120 || value < 50) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        document.getElementById('pulseRate').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            const parent = this.parentElement;
+            
+            if ((value > 100 && value <= 120) || (value < 60 && value >= 50)) {
+                parent.classList.add('warning');
+                parent.classList.remove('danger');
+            } else if (value > 120 || value < 50) {
+                parent.classList.add('danger');
+                parent.classList.remove('warning');
+            } else {
+                parent.classList.remove('warning', 'danger');
+            }
+        });
+        
+        // Analyze button functionality
+        document.getElementById('analyzeBtn').addEventListener('click', () => {
+            const checkedSymptoms = Array.from(document.querySelectorAll('input[name="symptom"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            const otherSymptoms = document.getElementById('otherSymptoms').value;
+            
+            // Get vital signs values
+            const temperature = document.getElementById('temperature').value || 'Not provided';
+            const spo2 = document.getElementById('spo2').value || 'Not provided';
+            const bpSystolic = document.getElementById('bpSystolic').value || 'Not provided';
+            const bpDiastolic = document.getElementById('bpDiastolic').value || 'Not provided';
+            const heartRate = document.getElementById('heartRate').value || 'Not provided';
+            const pulseRate = document.getElementById('pulseRate').value || 'Not provided';
+            
+            // Calculate risk level based on vital signs
+            let riskLevel = 25; // Base risk
+            let riskColor = 'success';
+            
+            if (temperature !== 'Not provided' && parseFloat(temperature) > 38) {
+                riskLevel += 15;
+                if (parseFloat(temperature) > 39) {
+                    riskLevel += 10;
+                    riskColor = 'danger';
+                } else if (riskColor !== 'danger') {
+                    riskColor = 'warning';
+                }
+            }
+            
+            if (spo2 !== 'Not provided' && parseInt(spo2) < 95) {
+                riskLevel += 15;
+                if (parseInt(spo2) < 90) {
+                    riskLevel += 15;
+                    riskColor = 'danger';
+                } else if (riskColor !== 'danger') {
+                    riskColor = 'warning';
+                }
+            }
+            
+            if (bpSystolic !== 'Not provided' && parseInt(bpSystolic) > 140) {
+                riskLevel += 10;
+                riskColor = 'warning';
+            }
+            
+            if (heartRate !== 'Not provided' && (parseInt(heartRate) > 120 || parseInt(heartRate) < 50)) {
+                riskLevel += 10;
+                riskColor = 'warning';
+            }
+            
+            // Cap the risk level at 95%
+            riskLevel = Math.min(riskLevel, 95);
+            
+            // Create a modal to show results
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title">Analysis Results</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                This is a demonstration of the analysis results. In a real implementation, this would contain actual AI analysis based on your inputs.
+                            </div>
+                            
+                            <h6>Selected Symptoms:</h6>
+                            <p>${checkedSymptoms.length > 0 ? checkedSymptoms.join(', ') : 'None selected'}</p>
+                            ${otherSymptoms ? `<h6>Additional Symptoms:</h6><p>${otherSymptoms}</p>` : ''}
+                            
+                            <h6>Vital Signs:</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Body Temperature:</strong> ${temperature}°C</p>
+                                    <p><strong>SpO2:</strong> ${spo2}%</p>
+                                    <p><strong>Blood Pressure:</strong> ${bpSystolic}/${bpDiastolic} mmHg</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Heart Rate:</strong> ${heartRate} bpm</p>
+                                    <p><strong>Pulse Rate:</strong> ${pulseRate} bpm</p>
+                                </div>
+                            </div>
+                            
+                            <h6>Risk Assessment:</h6>
+                            <div class="progress mb-3">
+                                <div class="progress-bar bg-${riskColor}" role="progressbar" style="width: ${riskLevel}%" aria-valuenow="${riskLevel}" aria-valuemin="0" aria-valuemax="100">${riskLevel}% Risk</div>
+                            </div>
+                            
+                            <h6>Recommendations:</h6>
+                            <ul>
+                                <li>Monitor your symptoms for the next 24-48 hours</li>
+                                <li>Stay hydrated and get adequate rest</li>
+                                <li>Consider over-the-counter medications for symptom relief</li>
+                                <li>Consult a healthcare provider if symptoms worsen</li>
+                                ${temperature !== 'Not provided' && parseFloat(temperature) > 38 ? '<li>Your temperature is elevated. Consider fever-reducing medication if appropriate.</li>' : ''}
+                                ${spo2 !== 'Not provided' && parseInt(spo2) < 95 ? '<li>Your oxygen saturation is below normal. Monitor closely and seek medical attention if it continues to drop.</li>' : ''}
+                                ${bpSystolic !== 'Not provided' && parseInt(bpSystolic) > 140 ? '<li>Your blood pressure is elevated. Consider reducing sodium intake and follow up with a healthcare provider.</li>' : ''}
+                            </ul>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary">Download Report</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            const bootstrapModal = new bootstrap.Modal(modal);
+            bootstrapModal.show();
+            
+            modal.addEventListener('hidden.bs.modal', () => {
+                document.body.removeChild(modal);
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.backgroundColor = 'white';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
